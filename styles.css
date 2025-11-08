@@ -1,0 +1,265 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #b40606;
+}
+
+#intro {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgb(197, 120, 3);
+  background-size: cover;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  z-index: 100;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+
+.intro-t {
+  text-align: center;
+  color: #fff;
+  font-family: "Helvetica";
+}
+
+#intro button {
+  margin-top: 1.5em;
+  padding: 0.8em 1.5em;
+  border: none;
+  color: #ffffff;
+  background-color: #b40606;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+
+#intro button:hover {
+  background-color: #ddd;
+}
+
+/* Masquage progressif */
+#intro.hidden {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Cacher le contenu principal avant clic */
+#main-content.hidden {
+  display: none;
+}
+
+@font-face {
+  font-family: "offbit";
+  src: url("/fonts/OffBit-Dot.ttf") format("truetype");
+}
+
+
+#edem {
+  text-decoration: none;
+  color: #1f1f1f;
+  font-family: "Helvetica";
+  font-size: 20px;
+  font-weight: 600;
+}
+
+a,
+p {
+  text-decoration: none;
+  color: #1f1f1f;
+  font-family: "offbit";
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02rem;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  backface-visibility: hidden;
+}
+
+nav,
+footer {
+  position: absolute;
+  left: 0;
+  width: 100vw;
+  padding: 2em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2;
+}
+
+nav {
+  top: 0;
+}
+
+footer {
+  bottom: 0;
+}
+
+.container {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.gallery-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-style: preserve-3d;
+  perspective: 2000px;
+  will-change: transform;
+}
+
+.gallery {
+  position: relative;
+  width: 600px;
+  height: 600px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.card {
+  position: absolute;
+  width: 45px;
+  height: 60px;
+  border-radius: 4px;
+  transform-origin: center;
+  will-change: transform;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  overflow: hidden;
+}
+
+/* =========================
+   TITRE ET SOUS-TITRE
+   ========================= */
+.title-container {
+  position: fixed;
+  bottom: 15%; /* descendre le conteneur pour éviter de chevaucher les cartes */
+  left: 50%;
+  transform: translateX(-50%); /* on n’a plus besoin de translateY */
+  width: 100%;
+  max-width: 800px; /* facultatif, pour limiter la largeur */
+  text-align: center;
+  z-index: 3;
+}
+
+.title-container p.title {
+  font-size: 36px;
+  letter-spacing: -0.05rem;
+  margin-bottom: 0.3em; /* espace entre titre et sous-titre */
+}
+
+.title-container p.subtitle {
+  font-size: 22px;
+  line-height: 1.3em; /* espace vertical des lignes */
+  white-space: pre-line; /* pour gérer les \n dans le JS si besoin */
+}
+
+
+.title-container .subtitle-line {
+  display: inline-block; /* chaque ligne est un bloc inline */
+}
+
+
+.word {
+  position: relative;
+  display: inline-block;
+  will-change: transform;
+}
+
+.music-player {
+    position: fixed;
+    bottom: 30px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    border-radius: 30px;
+  }
+
+ .play-button {
+            width: 40px;
+            height: 40px;
+            border-radius: 0%;
+            border: none;
+            background: #333;
+            color: white;
+            font-size: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .play-button:hover {
+            background: #555;
+            transform: scale(1.05);
+        }
+
+        .volume-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .volume-icon {
+            font-size: 18px;
+            color: #333;
+        }
+
+        .volume-slider {
+            width: 80px;
+            height: 4px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: #ddd;
+            border-radius: 5px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #333;
+            cursor: pointer;
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: #333;
+            cursor: pointer;
+            border: none;
+        }
