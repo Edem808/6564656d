@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Édition — 6564656d</title>
+<style>
+body{max-width:560px;margin:6vh auto;padding:20px;font:16px Arial}
+h1{letter-spacing:-.07em;font-size:44px;margin:0 0 30px}
+label,button{display:block;margin-top:22px}
+input,textarea,select,button{width:100%;box-sizing:border-box;font:inherit;padding:12px;border:1px solid #aaa;margin-top:6px;background:white}
+button{background:black;color:white;cursor:pointer}
+img{max-height:160px;max-width:100%;margin-top:12px}
+a{color:inherit;float:right}
+</style>
+<a href="/" target="_blank">Voir les archives ↗</a>
+<h1>Édition</h1>
+<select aria-label="Pièce à modifier"><option>+ Nouvelle pièce</option></select>
+<form>
+<label>Titre<input required maxlength="160" name="title"></label>
+<label>Souvenir<textarea rows="6" name="soustitre"></textarea></label>
+<label>Photo<input name="photo" type="file" accept="image/*"></label>
+<img alt="">
+<button>Enregistrer</button>
+<output></output>
+</form>
+<script type="module">
+const form=document.querySelector('form'), fields=form.elements
+const select=document.querySelector('select'), preview=document.querySelector('img')
+const items=await (await fetch('/archives.json?rawdata=1',{headers:{Accept:'application/json'},cache:'no-store'})).json()
+items.forEach(item=>select.add(new Option(item.title)))
+let index
+select.onchange=()=>{
+  index=select.selectedIndex-1
+  if(index<0) index=items.length
+  fields.title.value=items[index]?.title||''
+  fields.soustitre.value=items[index]?.soustitre||''
+  fields.photo.value=''
+  fields.photo.required=!items[index]
+  preview.removeAttribute('src')
+  if(items[index]) preview.src=items[index].img
+}
+select.onchange()
+fields.photo.onchange=()=>{
+  if(fields.photo.files.length) preview.src=URL.createObjectURL(fields.photo.files[0])
+}
+form.onsubmit=async e=>{
+  e.preventDefault()
+  const save=form.querySelector('button'), status=form.querySelector('output')
+  save.disabled=select.disabled=true
+  try{
+    let photo
+    if(fields.photo.files.length){
+      await preview.decode()
+      const canvas=document.createElement('canvas')
+      const scale=Math.min(1,2000/Math.max(preview.naturalWidth,preview.naturalHeight))
+      canvas.width=preview.naturalWidth*scale
+      canvas.height=preview.naturalHeight*scale
+      canvas.getContext('2d').drawImage(preview,0,0,canvas.width,canvas.height)
+      photo=canvas.toDataURL('image/webp',.9)
+    }
+    const result=await fetch('/admin',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({index,title:fields.title.value,soustitre:fields.soustitre.value,photo,original:items[index]})})
+    if(!result.ok) throw Error(await result.text())
+    location.replace('/admin?saved=1')
+  }catch(error){status.textContent=error.message}
+  finally{save.disabled=select.disabled=false}
+}
+if(location.search) document.querySelector('output').textContent='Pièce enregistrée localement.'
+</script>
+</html>
